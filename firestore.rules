@@ -1,0 +1,27 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isTrackingAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    match /orders/{orderId} {
+      allow read, write: if isTrackingAdmin();
+    }
+
+    match /trackingHistory/{entryId} {
+      allow read, write: if isTrackingAdmin();
+    }
+
+    match /publicTracking/{token} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update, delete: if isTrackingAdmin();
+
+      match /history/{entryId} {
+        allow read: if true;
+        allow write: if isTrackingAdmin();
+      }
+    }
+  }
+}

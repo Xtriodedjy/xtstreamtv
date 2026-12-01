@@ -1,0 +1,10 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env
+.env.local
+*service-account*.json
+firebase-adminsdk-*.json
+*.log
+npm-debug.log*
